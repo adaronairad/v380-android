@@ -1,0 +1,3 @@
+C:\Users\adaro\v380-android\build\res\layout_activity_main.xml.flat 
+C:\Users\adaro\v380-android\build\res\layout_activity_stream.xml.flat 
+C:\Users\adaro\v380-android\build\res\values_styles.arsc.flat 

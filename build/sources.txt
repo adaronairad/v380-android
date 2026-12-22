@@ -1,0 +1,7 @@
+C:\Users\adaro\v380-android\app\src\main\java\com\example\v380cam\CameraAuth.java
+C:\Users\adaro\v380-android\app\src\main\java\com\example\v380cam\CameraDevice.java
+C:\Users\adaro\v380-android\app\src\main\java\com\example\v380cam\CameraProtocol.java
+C:\Users\adaro\v380-android\app\src\main\java\com\example\v380cam\H264Decoder.java
+C:\Users\adaro\v380-android\app\src\main\java\com\example\v380cam\MainActivity.java
+C:\Users\adaro\v380-android\app\src\main\java\com\example\v380cam\StreamActivity.java
+C:\Users\adaro\v380-android\build\obj\com\example\v380cam\R.java

@@ -1,0 +1,10 @@
+{
+  "java.project.sourcePaths": [
+    "app/src/main/java",
+    "build/obj"
+  ],
+  "java.project.referencedLibraries": [
+    "C:/Android/platforms/android-35/android.jar"
+  ],
+  "java.project.outputPath": "build/vscode-classes"
+}

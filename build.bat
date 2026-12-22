@@ -15,7 +15,7 @@ title V380 Camera Phone APK Builder
 :: ============================================================
 
 :: ── Edit these two lines to match your environment ──────────
-set SDK_ROOT=C:\Android\cmdline-tools
+set SDK_ROOT=C:\Android
 :: ────────────────────────────────────────────────────────────
 
 set BASE_DIR=%~dp0

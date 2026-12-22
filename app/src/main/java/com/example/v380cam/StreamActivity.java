@@ -65,14 +65,16 @@ public class StreamActivity extends Activity implements SurfaceHolder.Callback {
         if (protocol != null) return;
         showStatus("Connecting to " + ip + "...");
 
-        decoder  = new H264Decoder(surfaceView.getHolder().getSurface(),
-                msg -> showStatus("Error: " + msg));
+        final H264Decoder sessionDecoder = new H264Decoder(surfaceView.getHolder().getSurface(),
+                msg -> showStatus("Error: " + msg),
+                () -> showStatus("Live video: HEVC"));
+        decoder = sessionDecoder;
 
         protocol = new CameraProtocol();
         protocol.start(ip, port, username, password, deviceId,
                 new CameraProtocol.Callback() {
-                    @Override public void onConnected()                            { showStatus("Connected"); }
-                    @Override public void onVideoFrame(byte[] d, boolean kf)      { decoder.decode(d, kf); }
+                    @Override public void onConnected()                            { showStatus("Authenticated; waiting for video"); }
+                    @Override public void onVideoFrame(byte[] d, boolean kf)      { sessionDecoder.decode(d, kf); }
                     @Override public void onAudioFrame(byte[] d)                  {}
                     @Override public void onError(String msg)                     { showStatus(msg); }
                 });

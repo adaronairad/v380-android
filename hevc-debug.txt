@@ -1,0 +1,67 @@
+--------- beginning of main
+12-22 18:43:23.461 22690 22899 I V380Proto: Phase1: connecting to 192.168.1.1:8800
+12-22 18:43:23.475 22690 22899 I V380Proto: Phase1: cmd=1168 result=1001
+12-22 18:43:23.482 22690 22899 I V380Proto: Stream response bytes=32
+12-22 18:43:23.482 22690 22899 I V380Proto: Phase2: cmd=401 v21=1001
+12-22 18:43:23.558 22690 22899 I V380Proto: Packet 1 class=0x7f type=0x34 fragment=0/41 bytes=500
+12-22 18:43:23.559 22690 22899 I V380Proto: Packet 2 class=0x7f type=0x34 fragment=1/41 bytes=500
+12-22 18:43:23.559 22690 22899 I V380Proto: Packet 3 class=0x7f type=0x34 fragment=2/41 bytes=500
+12-22 18:43:23.559 22690 22899 I V380Proto: Packet 4 class=0x7f type=0x34 fragment=3/41 bytes=500
+12-22 18:43:23.559 22690 22899 I V380Proto: Packet 5 class=0x7f type=0x34 fragment=4/41 bytes=500
+12-22 18:43:23.559 22690 22899 I V380Proto: Packet 6 class=0x7f type=0x34 fragment=5/41 bytes=500
+12-22 18:43:23.559 22690 22899 I V380Proto: Packet 7 class=0x7f type=0x34 fragment=6/41 bytes=500
+12-22 18:43:23.559 22690 22899 I V380Proto: Packet 8 class=0x7f type=0x34 fragment=7/41 bytes=500
+12-22 18:43:23.560 22690 22899 I V380Proto: Packet 9 class=0x7f type=0x34 fragment=8/41 bytes=500
+12-22 18:43:23.560 22690 22899 I V380Proto: Packet 10 class=0x7f type=0x34 fragment=9/41 bytes=500
+12-22 18:43:23.560 22690 22899 I V380Proto: Packet 11 class=0x7f type=0x34 fragment=10/41 bytes=500
+12-22 18:43:23.560 22690 22899 I V380Proto: Packet 12 class=0x7f type=0x34 fragment=11/41 bytes=500
+12-22 18:43:23.560 22690 22899 I V380Proto: Packet 13 class=0x7f type=0x34 fragment=12/41 bytes=500
+12-22 18:43:23.561 22690 22899 I V380Proto: Packet 14 class=0x7f type=0x34 fragment=13/41 bytes=500
+12-22 18:43:23.561 22690 22899 I V380Proto: Packet 15 class=0x7f type=0x34 fragment=14/41 bytes=500
+12-22 18:43:23.562 22690 22899 I V380Proto: Packet 16 class=0x7f type=0x34 fragment=15/41 bytes=500
+12-22 18:43:23.562 22690 22899 I V380Proto: Packet 17 class=0x7f type=0x34 fragment=16/41 bytes=500
+12-22 18:43:23.562 22690 22899 I V380Proto: Packet 18 class=0x7f type=0x34 fragment=17/41 bytes=500
+12-22 18:43:23.562 22690 22899 I V380Proto: Packet 19 class=0x7f type=0x34 fragment=18/41 bytes=500
+12-22 18:43:23.562 22690 22899 I V380Proto: Packet 20 class=0x7f type=0x34 fragment=19/41 bytes=500
+12-22 18:43:26.348 22690 22899 I V380Proto: Packet 200 class=0x7f type=0x16 fragment=0/1 bytes=272
+12-22 18:43:29.564 22690 22899 I V380Proto: Packet 400 class=0x7f type=0x34 fragment=43/66 bytes=500
+12-22 18:43:32.993 22690 22899 I V380Proto: Packet 600 class=0x7f type=0x16 fragment=0/1 bytes=272
+12-22 18:43:35.550 22690 22899 I V380Proto: Packet 800 class=0x7f type=0x34 fragment=6/36 bytes=500
+12-22 18:43:37.573 22690 22899 I V380Proto: Packet 1000 class=0x7f type=0x34 fragment=14/66 bytes=500
+12-22 18:43:39.537 22690 22899 I V380Proto: Packet 1200 class=0x7f type=0x34 fragment=26/41 bytes=500
+12-22 18:43:41.669 22690 22899 I V380Proto: Packet 1400 class=0x7f type=0x35 fragment=3/20 bytes=500
+12-22 18:43:43.620 22690 22899 I V380Proto: Packet 1600 class=0x7f type=0x34 fragment=30/41 bytes=500
+12-22 18:43:45.544 22690 22899 I V380Proto: Packet 1800 class=0x7f type=0x34 fragment=35/66 bytes=500
+12-22 18:43:47.612 22690 22899 I V380Proto: Packet 2000 class=0x7f type=0x35 fragment=12/16 bytes=500
+12-22 18:43:49.563 22690 22899 I V380Proto: Packet 2200 class=0x7f type=0x34 fragment=22/44 bytes=500
+12-22 18:43:51.549 22690 22899 I V380Proto: Packet 2400 class=0x7f type=0x34 fragment=29/45 bytes=500
+12-22 18:43:53.528 22690 22899 I V380Proto: Packet 2600 class=0x7f type=0x34 fragment=4/66 bytes=500
+12-22 18:43:55.124 22690 22899 I V380Proto: Packet 2800 class=0x7f type=0x35 fragment=2/4 bytes=500
+12-22 18:43:56.470 22690 22899 I V380Proto: Packet 3000 class=0x7f type=0x35 fragment=3/4 bytes=49
+12-22 18:43:58.340 22690 22899 I V380Proto: Packet 3200 class=0x7f type=0x35 fragment=1/3 bytes=500
+12-22 18:44:00.239 22690 22899 I V380Proto: Packet 3400 class=0x7f type=0x16 fragment=0/1 bytes=272
+12-22 18:44:01.569 22690 22899 I V380Proto: Packet 3600 class=0x7f type=0x34 fragment=57/59 bytes=500
+12-22 18:44:03.214 22690 22899 I V380Proto: Packet 3800 class=0x7f type=0x35 fragment=3/6 bytes=500
+12-22 18:44:05.025 22690 22899 I V380Proto: Packet 4000 class=0x7f type=0x35 fragment=1/4 bytes=500
+12-22 18:44:07.535 22690 22899 I V380Proto: Packet 4200 class=0x7f type=0x34 fragment=0/65 bytes=500
+12-22 18:44:09.546 22690 22899 I V380Proto: Packet 4400 class=0x7f type=0x34 fragment=28/65 bytes=500
+12-22 18:44:11.576 22690 22899 I V380Proto: Packet 4600 class=0x7f type=0x34 fragment=55/66 bytes=500
+12-22 18:44:13.650 22690 22899 I V380Proto: Packet 4800 class=0x7f type=0x34 fragment=42/65 bytes=500
+12-22 18:44:15.055 22690 22899 I V380Proto: Packet 5000 class=0x7f type=0x35 fragment=2/3 bytes=233
+12-22 18:44:17.101 22690 22899 I V380Proto: Packet 5200 class=0x7f type=0x35 fragment=0/3 bytes=500
+12-22 18:44:18.759 22690 22899 I V380Proto: Packet 5400 class=0x7f type=0x35 fragment=2/3 bytes=34
+12-22 18:44:20.281 22690 22899 I V380Proto: Packet 5600 class=0x7f type=0x35 fragment=1/3 bytes=500
+12-22 18:44:22.448 22690 22899 I V380Proto: Packet 5800 class=0x7f type=0x35 fragment=1/2 bytes=220
+12-22 18:44:24.531 22690 22899 I V380Proto: Packet 6000 class=0x7f type=0x16 fragment=0/1 bytes=272
+12-22 18:44:25.748 22690 22899 I V380Proto: Packet 6200 class=0x7f type=0x35 fragment=1/4 bytes=500
+12-22 18:44:27.542 22690 22899 I V380Proto: Packet 6400 class=0x7f type=0x34 fragment=27/63 bytes=500
+12-22 18:44:29.645 22690 22899 I V380Proto: Packet 6600 class=0x7f type=0x34 fragment=20/62 bytes=500
+12-22 18:44:31.308 22690 22899 I V380Proto: Packet 6800 class=0x7f type=0x35 fragment=1/2 bytes=283
+12-22 18:44:33.544 22690 22899 I V380Proto: Packet 7000 class=0x7f type=0x34 fragment=7/65 bytes=500
+12-22 18:44:35.076 22690 22899 I V380Proto: Packet 7200 class=0x7f type=0x35 fragment=3/5 bytes=500
+12-22 18:44:36.357 22690 22899 I V380Proto: Packet 7400 class=0x7f type=0x35 fragment=1/3 bytes=500
+12-22 18:44:38.122 22690 22899 I V380Proto: Packet 7600 class=0x7f type=0x35 fragment=0/4 bytes=500
+12-22 18:44:39.869 22690 22899 I V380Proto: Packet 7800 class=0x7f type=0x16 fragment=0/1 bytes=272
+12-22 18:44:41.745 22690 22899 I V380Proto: Packet 8000 class=0x7f type=0x35 fragment=0/2 bytes=500
+12-22 18:44:43.767 22690 22899 I V380Proto: Packet 8200 class=0x7f type=0x35 fragment=1/3 bytes=500
+12-22 18:44:45.409 22690 22899 I V380Proto: Packet 8400 class=0x7f type=0x35 fragment=6/8 bytes=500

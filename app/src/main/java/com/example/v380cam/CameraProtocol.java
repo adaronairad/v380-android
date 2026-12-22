@@ -92,7 +92,7 @@ public class CameraProtocol {
             int authTicket  = rb.getInt(13);
 
             Log.i(TAG, "Phase1: cmd=" + respCmd + " result=" + loginResult
-                    + " ticket=0x" + Integer.toHexString(authTicket));
+                   );
 
             if (respCmd == 1168) {
                 if      (loginResult == 1011) { cb.onError("Invalid username"); return; }
@@ -128,9 +128,10 @@ public class CameraProtocol {
             ByteBuffer sr = ByteBuffer.wrap(streamResp).order(ByteOrder.LITTLE_ENDIAN);
             int srCmd = sr.getInt(0);
             int srV21 = sr.getInt(4);
+            Log.i(TAG, "Stream response bytes=" + streamResp.length);
             Log.i(TAG, "Phase2: cmd=" + srCmd + " v21=" + srV21);
 
-            if (srCmd != 401) { cb.onError("Stream login: expected 401, got " + srCmd); return; }
+            if (srCmd != 401 || srV21 != 1001) { cb.onError("Stream login: expected 401, got " + srCmd); return; }
 
             // --- PHASE 3: STREAM START ---
             byte[] startReq = new byte[256];
@@ -149,6 +150,7 @@ public class CameraProtocol {
             int    vtotal = 0, vprev = -1;
             int    atotal = 0, aprev = -1;
             boolean vKeyframe = false;
+            int packetCount = 0, videoCount = 0;
 
             while (running) {
                 byte[] hdr = recvExact(streamIn, 12);
@@ -160,6 +162,11 @@ public class CameraProtocol {
                 int curFrame    = ((hdr[6] & 0xFF) << 8) | (hdr[5] & 0xFF);
                 int dataLen     = ((hdr[8] & 0xFF) << 8) | (hdr[7] & 0xFF);
 
+                if (++packetCount <= 20 || packetCount % 200 == 0) {
+                    Log.i(TAG, "Packet " + packetCount + " class=0x" + Integer.toHexString(pktClass)
+                            + " type=0x" + Integer.toHexString(frameType)
+                            + " fragment=" + curFrame + "/" + totalFrames + " bytes=" + dataLen);
+                }
                 if (pktClass == 0x6f) continue;
                 if (pktClass != 0x7f) continue;
                 if (dataLen == 0 || dataLen > 65535 || totalFrames == 0) continue;
@@ -167,10 +174,11 @@ public class CameraProtocol {
                 byte[] chunk = recvExact(streamIn, dataLen);
                 if (chunk == null) break;
 
-                if (frameType == 0x00 || frameType == 0x01) {
+                if (frameType == 0x00 || frameType == 0x01
+                        || frameType == 0x34 || frameType == 0x35) {
                     if (curFrame == 0) {
                         vbuf = new byte[0]; vtotal = totalFrames;
-                        vprev = -1; vKeyframe = (frameType == 0x00);
+                        vprev = -1; vKeyframe = (frameType == 0x00 || frameType == 0x34);
                     }
                     if (vtotal == 0 || curFrame != vprev + 1) { vtotal = 0; continue; }
                     vprev = curFrame;
@@ -179,6 +187,9 @@ public class CameraProtocol {
                     if (curFrame == vtotal - 1 && vbuf.length > VIDEO_HEADER_SIZE) {
                         byte[] nal = new byte[vbuf.length - VIDEO_HEADER_SIZE];
                         System.arraycopy(vbuf, VIDEO_HEADER_SIZE, nal, 0, nal.length);
+                        videoCount++;
+                        if (videoCount <= 10 || videoCount % 100 == 0)
+                            Log.i(TAG, "Assembled video AU " + videoCount + " bytes=" + nal.length);
                         cb.onVideoFrame(nal, vKeyframe);
                         vbuf = new byte[0];
                     }
@@ -204,8 +215,13 @@ public class CameraProtocol {
 
         } catch (Exception e) {
             String msg = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
-            Log.e(TAG, "Exception: " + msg, e);
-            cb.onError(msg);
+            if (running) {
+                Log.e(TAG, "Exception: " + msg, e);
+                cb.onError(msg);
+            }
+        } finally {
+            running = false;
+            try { if (streamSocket != null) streamSocket.close(); } catch (Exception ignored) {}
         }
     }
 
