@@ -1,5 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowBackground">@color/lc_bg</item>
+        <item name="android:colorAccent">@color/lc_blue</item>
+        <item name="android:statusBarColor">@color/lc_bg</item>
+        <item name="android:navigationBarColor">@color/lc_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+    <style name="LocalCamLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/lc_muted</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+    <style name="LocalCamField">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:background">@drawable/lc_input</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:textColor">@color/lc_text</item>
+        <item name="android:textColorHint">@color/lc_hint</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:selectAllOnFocus">false</item>
+    </style>
+    <style name="LocalCamButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:background">@drawable/lc_primary</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+    <style name="LocalCamSecondary" parent="LocalCamButton">
+        <item name="android:background">@drawable/lc_secondary</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">14sp</item>
     </style>
 </resources>

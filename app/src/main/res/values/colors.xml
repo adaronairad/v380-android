@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lc_bg">#0C1119</color>
+    <color name="lc_card">#151E2B</color>
+    <color name="lc_field">#0E1622</color>
+    <color name="lc_border">#2D3A4C</color>
+    <color name="lc_text">#F2F6FC</color>
+    <color name="lc_muted">#AEC0D4</color>
+    <color name="lc_hint">#8B9CB3</color>
+    <color name="lc_blue">#3878ED</color>
+    <color name="lc_blue_pressed">#2462D2</color>
+    <color name="lc_green">#9CF4C7</color>
+    <color name="lc_amber">#FFD38A</color>
+    <color name="lc_red">#FFB0B7</color>
+</resources>

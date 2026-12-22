@@ -1,94 +1,188 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/connectRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp"
-    android:background="#ffffff">
-
-    <LinearLayout
+    android:background="@color/lc_bg">
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="V380 Camera"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Connect to your V380 / Macrovideo IP camera"
-            android:textSize="13sp"
-            android:textColor="#888888"
-            android:layout_marginBottom="24dp" />
-
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Camera IP" android:textSize="14sp" android:layout_marginBottom="4dp" />
-        <EditText
-            android:id="@+id/etIp"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="text"
-            android:hint="e.g. 192.168.1.100"
-            android:layout_marginBottom="12dp" />
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:focusableInTouchMode="true">
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Port" android:textSize="14sp" android:layout_marginBottom="4dp" />
-        <EditText
-            android:id="@+id/etPort"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="number"
-            android:hint="8800"
-            android:layout_marginBottom="12dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="20dp">
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:src="@drawable/ic_localcam"
+                    android:importantForAccessibility="no"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="LocalCam"
+                    android:textColor="@color/lc_text"
+                    android:textSize="22sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Device ID" android:textSize="14sp" android:layout_marginBottom="4dp" />
-        <EditText
-            android:id="@+id/etDeviceId"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="number"
-            android:hint="e.g. 22601165"
-            android:layout_marginBottom="12dp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Connect camera"
+                android:textColor="@color/lc_text"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:letterSpacing="-0.025"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="20dp"
+                android:text="Join your camera's Wi-Fi hotspot before connecting."
+                android:textColor="@color/lc_muted"
+                android:textSize="15sp"/>
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Username" android:textSize="14sp" android:layout_marginBottom="4dp" />
-        <EditText
-            android:id="@+id/etUsername"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="text"
-            android:hint="admin"
-            android:layout_marginBottom="12dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="@drawable/lc_card">
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Password" android:textSize="14sp" android:layout_marginBottom="4dp" />
-        <EditText
-            android:id="@+id/etPassword"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="textVisiblePassword"
-            android:hint="password"
-            android:layout_marginBottom="24dp" />
+                <TextView
+                    style="@style/LocalCamLabel"
+                    android:labelFor="@+id/etIp"
+                    android:text="Camera IP"/>
+                <EditText
+                    android:id="@id/etIp"
+                    style="@style/LocalCamField"
+                    android:hint="192.168.1.1"
+                    android:inputType="textUri"
+                    android:imeOptions="actionNext"
+                    android:layout_marginBottom="14dp"/>
 
-        <Button
-            android:id="@+id/btnConnect"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Connect"
-            android:layout_marginBottom="16dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="14dp"
+                    android:baselineAligned="false">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginEnd="12dp">
+                        <TextView
+                            style="@style/LocalCamLabel"
+                            android:labelFor="@+id/etPort"
+                            android:text="Port"/>
+                        <EditText
+                            android:id="@id/etPort"
+                            style="@style/LocalCamField"
+                            android:hint="8800"
+                            android:inputType="number"
+                            android:imeOptions="actionNext"
+                            android:maxLength="5"/>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="2"
+                        android:orientation="vertical">
+                        <TextView
+                            style="@style/LocalCamLabel"
+                            android:labelFor="@+id/etDeviceId"
+                            android:text="Device ID"/>
+                        <EditText
+                            android:id="@id/etDeviceId"
+                            style="@style/LocalCamField"
+                            android:hint="Camera ID"
+                            android:inputType="number"
+                            android:imeOptions="actionNext"/>
+                    </LinearLayout>
+                </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvStatus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="13sp"
-            android:textColor="#888888" />
-
-    </LinearLayout>
-</ScrollView>
+                <TextView
+                    style="@style/LocalCamLabel"
+                    android:labelFor="@+id/etUsername"
+                    android:text="Username"/>
+                <EditText
+                    android:id="@id/etUsername"
+                    style="@style/LocalCamField"
+                    android:hint="admin or camera ID"
+                    android:inputType="textNoSuggestions"
+                    android:imeOptions="actionNext"
+                    android:layout_marginBottom="14dp"/>
+                <TextView
+                    style="@style/LocalCamLabel"
+                    android:labelFor="@+id/etPassword"
+                    android:text="Password"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:baselineAligned="false">
+                    <EditText
+                        android:id="@id/etPassword"
+                        style="@style/LocalCamField"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:hint="Camera password"
+                        android:inputType="textPassword"
+                        android:saveEnabled="false"
+                        android:importantForAutofill="no"
+                        android:imeOptions="actionDone|flagNoPersonalizedLearning"/>
+                    <Button
+                        android:id="@+id/btnPassword"
+                        style="@style/LocalCamSecondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:contentDescription="Show password"
+                        android:text="Show"/>
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/tvStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:padding="12dp"
+                    android:background="@drawable/lc_error"
+                    android:textColor="@color/lc_red"
+                    android:textSize="14sp"
+                    android:accessibilityLiveRegion="polite"
+                    android:visibility="gone"/>
+                <Button
+                    android:id="@+id/btnConnect"
+                    style="@style/LocalCamButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Connect to camera"/>
+            </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="12dp"
+                android:text="Use the same credentials that worked in your previous test."
+                android:textColor="@color/lc_muted"
+                android:textSize="13sp"/>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
