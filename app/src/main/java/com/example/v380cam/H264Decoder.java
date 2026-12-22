@@ -4,6 +4,7 @@ import android.media.MediaCodec;
 import android.media.MediaFormat;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.Surface;
 
@@ -27,6 +28,7 @@ public class H264Decoder {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private MediaCodec codec;
     private volatile boolean started;
+    private volatile long lastRenderedAtMs;
     private boolean released, failed, waitingForKey = true;
     private byte[] vps, sps, pps;
     private Thread outputThread;
@@ -139,6 +141,7 @@ public class H264Decoder {
                     boolean render = (info.flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0
                             && (info.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) == 0;
                     activeCodec.releaseOutputBuffer(idx, render);
+                    if (render) lastRenderedAtMs = SystemClock.elapsedRealtime();
                     if (render && first) {
                         first = false;
                         Log.i(TAG, "First HEVC output released to surface");
@@ -162,6 +165,8 @@ public class H264Decoder {
         Log.e(TAG, message, e);
         mainHandler.post(() -> errCb.onError(message));
     }
+
+    public long getLastRenderedAtMs() { return lastRenderedAtMs; }
 
     public synchronized void release() {
         released = true;

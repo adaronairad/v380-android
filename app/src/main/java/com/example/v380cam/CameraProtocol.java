@@ -4,6 +4,8 @@ import android.util.Log;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
+import java.net.InetSocketAddress;
+import java.net.SocketException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
@@ -41,7 +43,10 @@ public class CameraProtocol {
     }
 
     private volatile boolean running = false;
+    private final Object socketLock = new Object();
+    private Socket authSocket;
     private Socket streamSocket;
+    private static final int CONNECT_TIMEOUT_MS = 5000;
 
     public void start(String ip, int port, String username, String password,
                       int deviceId, Callback cb) {
@@ -51,7 +56,32 @@ public class CameraProtocol {
 
     public void stop() {
         running = false;
-        try { if (streamSocket != null) streamSocket.close(); } catch (Exception ignored) {}
+        closeSockets();
+    }
+
+    // Register each socket before connecting, so stop() can cancel a pending
+    // connect or read in either authentication or streaming.
+    private Socket openSocket(String ip, int port, boolean auth) throws Exception {
+        Socket socket = new Socket();
+        synchronized (socketLock) {
+            if (!running) {
+                socket.close();
+                throw new SocketException("Session cancelled");
+            }
+            if (auth) authSocket = socket;
+            else streamSocket = socket;
+        }
+        socket.connect(new InetSocketAddress(ip, port), CONNECT_TIMEOUT_MS);
+        socket.setSoTimeout(5000);
+        if (!running) throw new SocketException("Session cancelled");
+        return socket;
+    }
+
+    private void closeSockets() {
+        synchronized (socketLock) {
+            try { if (authSocket != null) authSocket.close(); } catch (Exception ignored) {}
+            try { if (streamSocket != null) streamSocket.close(); } catch (Exception ignored) {}
+        }
     }
 
     private void run(String ip, int port, String username, String password,
@@ -59,8 +89,7 @@ public class CameraProtocol {
         try {
             // --- PHASE 1: AUTH ---
             Log.i(TAG, "Phase1: connecting to " + ip + ":" + port);
-            Socket authSock = new Socket(ip, port);
-            authSock.setSoTimeout(5000);
+            Socket authSock = openSocket(ip, port, true);
 
             byte[] pw = CameraAuth.generatePassword(password);
 
@@ -101,9 +130,8 @@ public class CameraProtocol {
             }
 
             // --- PHASE 2: STREAM LOGIN ---
-            streamSocket = new Socket(ip, port);
-            streamSocket.setTcpNoDelay(true);
-            streamSocket.setSoTimeout(5000);
+            Socket mediaSocket = openSocket(ip, port, false);
+            mediaSocket.setTcpNoDelay(true);
 
             byte[] streamReq = new byte[256];
             ByteBuffer sb2 = ByteBuffer.wrap(streamReq).order(ByteOrder.LITTLE_ENDIAN);
@@ -116,8 +144,8 @@ public class CameraProtocol {
             sb2.putInt  (22, 4097);
             sb2.putInt  (26, 1);
 
-            OutputStream streamOut = streamSocket.getOutputStream();
-            InputStream  streamIn  = streamSocket.getInputStream();
+            OutputStream streamOut = mediaSocket.getOutputStream();
+            InputStream  streamIn  = mediaSocket.getInputStream();
             streamOut.write(streamReq);
             streamOut.flush();
 
@@ -141,7 +169,7 @@ public class CameraProtocol {
             streamOut.write(startReq);
             streamOut.flush();
 
-            streamSocket.setSoTimeout(10000);
+            mediaSocket.setSoTimeout(10000);
             cb.onConnected();
 
             // --- FRAME LOOP ---
@@ -211,7 +239,7 @@ public class CameraProtocol {
                 }
             }
 
-            cb.onError("Stream ended");
+            if (running) cb.onError("Stream ended");
 
         } catch (Exception e) {
             String msg = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
@@ -221,7 +249,7 @@ public class CameraProtocol {
             }
         } finally {
             running = false;
-            try { if (streamSocket != null) streamSocket.close(); } catch (Exception ignored) {}
+            closeSockets();
         }
     }
 
