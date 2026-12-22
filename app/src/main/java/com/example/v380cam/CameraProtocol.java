@@ -228,12 +228,15 @@ public class CameraProtocol {
                     }
                     if (atotal == 0 || curFrame != aprev + 1) { atotal = 0; continue; }
                     aprev = curFrame;
-                    abuf  = concat(abuf, chunk);
+                    // Keep audio assembly bounded; camera's observed frames are 272 bytes.
+                    if (abuf.length + chunk.length > 8192) {
+                        abuf = new byte[0]; atotal = 0; continue;
+                    }
+                    abuf = concat(abuf, chunk);
 
-                    if (curFrame == atotal - 1 && abuf.length > 4) {
-                        byte[] adpcm = new byte[abuf.length - 4];
-                        System.arraycopy(abuf, 4, adpcm, 0, adpcm.length);
-                        cb.onAudioFrame(adpcm);
+                    if (curFrame == atotal - 1 && abuf.length > 16) {
+                        // Preserve the protocol header for selectable audio formats.
+                        cb.onAudioFrame(abuf);
                         abuf = new byte[0];
                     }
                 }

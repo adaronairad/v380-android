@@ -63,6 +63,16 @@
                     android:maxLines="1"
                     android:ellipsize="end"/>
             </LinearLayout>
+            <Button
+                android:id="@+id/btnListen"
+                style="@style/LocalCamSecondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp"
+                android:layout_marginEnd="8dp"
+                android:text="Listen"
+                android:contentDescription="Listen to camera microphone. Hold to change format."/>
             <TextView
                 android:id="@+id/tvState"
                 android:layout_width="wrap_content"
@@ -124,6 +134,17 @@
                 android:textColor="@color/lc_muted"
                 android:textSize="12sp"/>
         </LinearLayout>
+        <Button
+            android:id="@+id/btnSnapshot"
+            style="@style/LocalCamSecondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:contentDescription="Save camera photo"
+            android:enabled="false"
+            android:text="Photo"/>
         <Button
             android:id="@+id/btnRotate"
             style="@style/LocalCamSecondary"
